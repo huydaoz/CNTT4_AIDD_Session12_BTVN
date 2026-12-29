@@ -198,6 +198,10 @@ createServer(async (request, response) => {
     if (existing.status === 'cancelled') {
       return send(response, 400, {error: 'Lịch này đã được hủy trước đó'});
     }
+    const bookingStart = new Date(`${existing.date}T${existing.startTime}:00`);
+    if (bookingStart <= new Date()) {
+      return send(response, 400, {error: 'Không thể hủy lịch đã bắt đầu'});
+    }
 
     let cancelledIds = [];
     if (scope === 'following' && existing.seriesId) {
