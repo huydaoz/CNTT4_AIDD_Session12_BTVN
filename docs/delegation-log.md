@@ -1,0 +1,11 @@
+# Nhật ký giao việc: bản 0.2
+
+| Task | Lời giao (tóm tắt) | Agent làm gì | Tôi kiểm bằng cách | Chỗ agent làm lệch, tôi xử lý | Commit |
+|---|---|---|---|---|---|
+| Khởi tạo v0.1 | Chép `starter-booking-app`, tạo repo Git, commit và gắn tag `v0.1` | Chép sang `CNTT4_AIDD_Session12_BTVN`, `git init`, commit và gắn tag `v0.1`, chạy `npm install` và `npm test` (8/8 pass) | Xem `git tag` và kết quả `npm test` | Không có | `56e43a7` |
+| Lập kế hoạch | Lập `docs/plans/cancel-booking-rules.md` với 4 tiêu chí nghiệm thu và 2 task | Viết file plan chi tiết gồm 4 AC (có 2 trường hợp từ chối) và 2 task Đỏ/Xanh | Đọc lại file plan và commit trước khi có code | Không có | `0070df8` |
+| Task 1 (Đỏ) | Viết test từ chối hủy lịch đã hủy vào `tests/cancel-rules.test.js`, lưu `red-1.txt` | Viết test gọi `PATCH /api/bookings/:id/cancel` 2 lần, lưu kết quả trượt (`200 !== 400`) vào `docs/evidence/red-1.txt` | Kiểm tra `red-1.txt` trượt đúng lý do thiếu hành vi | Lần đầu gọi nhầm `app.cancel` nên sửa lại thành `app.api` và amend | `efccbcc` |
+| Task 1 (Xanh) | Cài đặt kiểm tra `existing.status === 'cancelled'` trong `server/index.js`, lưu `green-1.txt` | Cập nhật `server/index.js` trả về 400 nếu đã hủy, chạy `npm test` (9/9 pass), kiểm tra `git diff tests/` trống | Xem `green-1.txt` và `git diff tests/` | Không có | `dde8cd3` |
+| Task 2 (Đỏ) | Viết test từ chối hủy lịch đã bắt đầu vào `tests/cancel-rules.test.js`, lưu `red-2.txt` | Thêm test tạo lịch ngày quá khứ `2020-01-01` và gọi cancel, lưu kết quả trượt (`200 !== 400`) vào `docs/evidence/red-2.txt` | Kiểm tra `red-2.txt` trượt đúng lý do thiếu hành vi | Không có | `8cb7b32` |
+| Task 2 (Xanh) | Cài đặt kiểm tra `bookingStart <= new Date()` trong `server/index.js`, lưu `green-2.txt` | Cập nhật `server/index.js` trả về 400 nếu lịch đã bắt đầu, chạy `npm test` (10/10 pass), kiểm tra `git diff tests/` trống | Xem `green-2.txt` và `git diff tests/` | Không có | `884a0dd` |
+| Thử bỏ quy tắc | Tạm bỏ kiểm tra `bookingStart <= new Date()`, chạy `npm test` rồi `git restore` | Bỏ 4 dòng kiểm tra, chạy `npm test` thấy test `'từ chối hủy lịch đã bắt đầu'` trượt (`200 !== 400`), khôi phục bằng `git restore server/index.js` | Xem output `npm test` và `git status` | Không có | (không commit) |
